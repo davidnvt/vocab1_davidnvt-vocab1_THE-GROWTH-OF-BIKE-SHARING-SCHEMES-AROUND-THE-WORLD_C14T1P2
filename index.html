@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Từ Vựng - Nguyễn Văn Thắng</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            --glass-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--primary-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* HEADER CỐ ĐỊNH */
+        header {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .author-info {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e73c7e;
+            text-decoration: none;
+        }
+
+        .score-box {
+            background: #23a6d5;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px 50px 20px;
+        }
+
+        .question-card {
+            background: var(--glass-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .word-title {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .sentence-context {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 20px;
+            display: block;
+            border-left: 4px solid #e73c7e;
+            padding-left: 10px;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .opt-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: #23a6d5;
+            background: #f0faff;
+        }
+
+        .correct { background: #2ecc71 !important; color: white; border-color: #27ae60 !important; }
+        .wrong { background: #e74c3c !important; color: white; border-color: #c0392b !important; }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            border-top: 2px solid #eee;
+        }
+
+        .ipa { color: #d35400; font-weight: bold; font-family: 'Arial'; }
+        .meaning-vn { color: #2c3e50; font-weight: bold; }
+        .example-box { margin-top: 10px; color: #16a085; font-size: 0.95rem; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="https://www.facebook.com/nvtielts/" target="_blank" class="author-info">
+        Nguyễn Văn Thắng - Fb: nvtielts
+    </a>
+    <br>
+    <div class="score-box">Điểm: <span id="score">0</span> / 25</div>
+</header>
+
+<div class="container" id="quiz-container">
+    </div>
+
+<script>
+    const quizData = [
+        { w: "Scheme", s: "The government introduced a new scheme to reduce unemployment.", opts: ["a random decision", "a structured plan or system", "a financial problem", "a natural event"], ans: 1, ipa: "/skiːm/", mean: "Kế hoạch, hệ thống, đề án", trans: "Chính phủ đã giới thiệu một đề án mới để giảm tỷ lệ thất nghiệp.", ex: "The training scheme is very effective." },
+        { w: "Come up with", s: "She managed to come up with a creative solution to the problem.", opts: ["avoid", "think of or create", "reject", "delay"], ans: 1, ipa: "/kʌm ʌp wɪð/", mean: "Nghĩ ra, đưa ra ý tưởng", trans: "Cô ấy đã xoay sở để nghĩ ra một giải pháp sáng tạo cho vấn đề.", ex: "He came up with a great idea for the project." },
+        { w: "Distribute", s: "They plan to distribute free textbooks to students.", opts: ["collect", "share among people", "hide", "reduce"], ans: 1, ipa: "/dɪˈstrɪbjuːt/", mean: "Phân phối, phân phát", trans: "Họ dự định phân phát sách giáo khoa miễn phí cho học sinh.", ex: "The organization distributes food to the homeless." },
+        { w: "Devise", s: "The team worked hard to devise a new strategy.", opts: ["forget", "invent or plan carefully", "destroy", "postpone"], ans: 1, ipa: "/dɪˈvaɪz/", mean: "Nghĩ ra, đặt (kế hoạch), sáng chế", trans: "Nhóm đã làm việc chăm chỉ để nghĩ ra một chiến lược mới.", ex: "We need to devise a way to save money." },
+        { w: "Leaflet", s: "They handed out a leaflet about the new health campaign.", opts: ["a long report", "a small printed advertisement or information sheet", "a newspaper article", "a book"], ans: 1, ipa: "/ˈliːflət/", mean: "Tờ rơi, tờ gấp", trans: "Họ đã phát tờ rơi về chiến dịch sức khỏe mới.", ex: "I picked up a leaflet about the local museum." },
+        { w: "Recall", s: "I cannot recall his name at the moment.", opts: ["forget completely", "remember", "remove", "explain"], ans: 1, ipa: "/rɪˈkɔːl/", mean: "Nhớ lại, hồi tưởng", trans: "Tôi không thể nhớ ra tên anh ấy vào lúc này.", ex: "I can't recall meeting her before." },
+        { w: "Elaborate", s: "He gave an elaborate explanation of the process.", opts: ["simple", "detailed and complex", "unclear", "short"], ans: 1, ipa: "/ɪˈlæbərət/", mean: "Tỉ mỉ, kỹ lưỡng, chi tiết", trans: "Anh ấy đã đưa ra một lời giải thích tỉ mỉ về quy trình.", ex: "She made elaborate preparations for the wedding." },
+        { w: "A great deal of", s: "She spent a great deal of time preparing for the exam.", opts: ["a small amount of", "a large amount of", "no amount of", "an equal amount of"], ans: 1, ipa: "/ə ɡreɪt diːl əv/", mean: "Rất nhiều", trans: "Cô ấy dành rất nhiều thời gian chuẩn bị cho kỳ thi.", ex: "A great deal of research has been done on this." },
+        { w: "Opposed", s: "Many people are opposed to the new policy.", opts: ["in favor of", "against", "unaware of", "confused about"], ans: 1, ipa: "/əˈpəʊzd/", mean: "Phản đối, chống đối", trans: "Nhiều người phản đối chính sách mới.", ex: "They are strongly opposed to the plan." },
+        { w: "Initiative", s: "The school introduced a new initiative to improve learning.", opts: ["a personal habit", "a new plan or program", "a financial issue", "a strict rule"], ans: 1, ipa: "/ɪˈnɪʃətɪv/", mean: "Sáng kiến, kế hoạch mới", trans: "Trường học đã đưa ra một sáng kiến mới để cải thiện việc học.", ex: "The peace initiative was welcomed by both sides." },
+        { w: "Seize an opportunity", s: "He decided to seize the opportunity to study abroad.", opts: ["ignore a chance", "take advantage of a chance", "create a problem", "miss a chance"], ans: 1, ipa: "/siːz/", mean: "Nắm bắt cơ hội", trans: "Anh ấy quyết định nắm bắt cơ hội để đi du học.", ex: "You should seize the opportunity while you can." },
+        { w: "Unanimous", s: "The committee reached a unanimous decision.", opts: ["divided", "in complete agreement", "uncertain", "forced"], ans: 1, ipa: "/juˈnænɪməs/", mean: "Nhất trí, đồng lòng", trans: "Ủy ban đã đi đến một quyết định nhất trí.", ex: "The vote was unanimous." },
+        { w: "Glorious", s: "It was a glorious victory for the team.", opts: ["disappointing", "full of honor and success", "ordinary", "unexpected"], ans: 1, ipa: "/ˈɡlɔːriəs/", mean: "Vẻ vang, rực rỡ", trans: "Đó là một chiến thắng vẻ vang cho đội bóng.", ex: "What glorious weather we are having!" },
+        { w: "Deposit", s: "You need to deposit money into your bank account.", opts: ["withdraw", "put money into", "spend", "lose"], ans: 1, ipa: "/dɪˈpɒzɪt/", mean: "Gửi tiền (vào ngân hàng)", trans: "Bạn cần gửi tiền vào tài khoản ngân hàng của mình.", ex: "He deposited $500 in his account." },
+        { w: "Conscious", s: "He remained conscious after the accident.", opts: ["awake and aware", "asleep", "confused", "injured"], ans: 0, ipa: "/ˈkɒnʃəs/", mean: "Tỉnh táo, có ý thức", trans: "Anh ấy vẫn tỉnh táo sau vụ tai nạn.", ex: "She was conscious of someone watching her." },
+        { w: "Launch", s: "The company plans to launch a new product next month.", opts: ["cancel", "introduce to the market", "repair", "delay"], ans: 1, ipa: "/lɔːntʃ/", mean: "Ra mắt, tung ra sản phẩm", trans: "Công ty dự định ra mắt sản phẩm mới vào tháng tới.", ex: "The website was launched last year." },
+        { w: "Conspicuous", s: "She wore a conspicuous dress at the party.", opts: ["hard to notice", "easy to notice", "expensive", "uncomfortable"], ans: 1, ipa: "/kənˈspɪkjuəs/", mean: "Dễ thấy, đập vào mắt", trans: "Cô ấy đã mặc một chiếc váy rất nổi bật tại bữa tiệc.", ex: "The red sign was very conspicuous." },
+        { w: "Sturdy", s: "This table is very sturdy and well-built.", opts: ["weak", "strong and durable", "light", "expensive"], ans: 1, ipa: "/ˈstɜːdi/", mean: "Vững chắc, bền", trans: "Cái bàn này rất vững chắc và được đóng rất tốt.", ex: "They built a sturdy fence around the garden." },
+        { w: "Rack", s: "He placed the books on the rack.", opts: ["a type of bag", "a frame for holding items", "a table", "a machine"], ans: 1, ipa: "/ræk/", mean: "Giá đỡ, kệ", trans: "Anh ấy đặt những cuốn sách lên giá.", ex: "Put your shoes on the rack." },
+        { w: "Be prone to", s: "He is prone to making mistakes under pressure.", opts: ["likely to do something", "afraid of", "unable to", "responsible for"], ans: 0, ipa: "/prəʊn/", mean: "Dễ bị, có xu hướng bị (xấu)", trans: "Anh ấy dễ mắc sai lầm khi chịu áp lực.", ex: "Tired drivers are prone to accidents." },
+        { w: "Theft", s: "The store reported a case of theft last night.", opts: ["buying goods", "stealing", "selling", "losing"], ans: 1, ipa: "/θeft/", mean: "Sự trộm cắp", trans: "Cửa hàng đã báo cáo một vụ trộm đêm qua.", ex: "He was charged with car theft." },
+        { w: "Vandalism", s: "The park suffered from acts of vandalism.", opts: ["construction", "deliberate damage to property", "protection", "cleaning"], ans: 1, ipa: "/ˈvændəlɪzəm/", mean: "Phá hoại công trình công cộng", trans: "Công viên đã phải chịu những hành động phá hoại.", ex: "The walls were covered in vandalism." },
+        { w: "Pivotal", s: "This decision is pivotal to the company’s future.", opts: ["unimportant", "crucial", "temporary", "optional"], ans: 1, ipa: "/ˈpɪvətl/", mean: "Then chốt, trọng yếu", trans: "Quyết định này là then chốt đối với tương lai của công ty.", ex: "A pivotal moment in the history of the country." },
+        { w: "Corporation", s: "He works for a large multinational corporation.", opts: ["a small shop", "a large company", "a government office", "a school"], ans: 1, ipa: "/ˌkɔːpəˈreɪʃn/", mean: "Tập đoàn, công ty lớn", trans: "Anh ấy làm việc cho một tập đoàn đa quốc gia lớn.", ex: "He works for a global corporation." },
+        { w: "Patent", s: "The inventor received a patent for his invention.", opts: ["a business plan", "legal protection for an invention", "a loan", "a contract"], ans: 1, ipa: "/ˈpeɪtnt/", mean: "Bằng sáng chế", trans: "Nhà phát minh đã nhận được bằng sáng chế cho phát minh của mình.", ex: "He applied for a patent for his design." }
+    ];
+
+    let score = 0;
+    const container = document.getElementById('quiz-container');
+
+    // Âm thanh sử dụng Web Audio API (không cần file mp3)
+    function playSound(isCorrect) {
+        const context = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        if (isCorrect) {
+            oscillator.frequency.setValueAtTime(523.25, context.currentTime); // C5
+            oscillator.frequency.exponentialRampToValueAtTime(880, context.currentTime + 0.1); // A5
+            gain.gain.setValueAtTime(0.1, context.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.3);
+        } else {
+            oscillator.frequency.setValueAtTime(200, context.currentTime);
+            gain.gain.setValueAtTime(0.1, context.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.3);
+        }
+        oscillator.start();
+        oscillator.stop(context.currentTime + 0.3);
+    }
+
+    function renderQuiz() {
+        quizData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="word-title">${index + 1}. ${item.w}</div>
+                <span class="sentence-context">${item.s}</span>
+                <div class="options-grid" id="opts-${index}">
+                    ${item.opts.map((o, i) => `
+                        <button class="opt-btn" onclick="checkAnswer(${index}, ${i})">
+                            ${String.fromCharCode(65 + i)}. ${o}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="explanation" id="exp-${index}">
+                    <p><span class="ipa">${item.ipa}</span> — <span class="meaning-vn">${item.mean}</span></p>
+                    <p><em>${item.trans}</em></p>
+                    <div class="example-box"><strong>Ví dụ:</strong> ${item.ex}</div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    window.checkAnswer = function(qIdx, choiceIdx) {
+        const exp = document.getElementById(`exp-${qIdx}`);
+        if (exp.style.display === 'block') return; // Tránh trả lời nhiều lần
+
+        const btns = document.getElementById(`opts-${qIdx}`).getElementsByTagName('button');
+        const isCorrect = choiceIdx === quizData[qIdx].ans;
+
+        if (isCorrect) {
+            btns[choiceIdx].classList.add('correct');
+            score++;
+            document.getElementById('score').innerText = score;
+            playSound(true);
+        } else {
+            btns[choiceIdx].classList.add('wrong');
+            btns[quizData[qIdx].ans].classList.add('correct');
+            playSound(false);
+        }
+
+        exp.style.display = 'block';
+        for (let btn of btns) btn.disabled = true;
+    };
+
+    renderQuiz();
+</script>
+
+</body>
+</html>
